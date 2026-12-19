@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Harbor &amp; Vale — Real Estate Agency</title>
+<meta name="description" content="Harbor & Vale is a fictional real estate agency. Demo website with filterable listings and a mortgage calculator.">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="logo" href="#top" aria-label="Harbor and Vale home">
+    <span class="logo-mark" aria-hidden="true"></span>
+    <span>Harbor&nbsp;&amp;&nbsp;Vale</span>
+  </a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Toggle navigation">
+    <span></span><span></span><span></span>
+  </button>
+  <nav id="main-nav" class="main-nav">
+    <a href="#listings">Listings</a>
+    <a href="#calculator">Mortgage calculator</a>
+    <a href="#agents">Agents</a>
+    <a href="#contact">Contact</a>
+    <span class="demo-label">Demo project</span>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="eyebrow">Homes by the water &amp; beyond</p>
+      <h1>Find the place<br>your life happens.</h1>
+      <p class="lead">Harbor &amp; Vale pairs local knowledge with honest advice — whether you are buying your first flat, selling the family home, or somewhere in between.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#listings">Browse listings</a>
+        <a class="btn btn-ghost" href="#calculator">Estimate a mortgage</a>
+      </div>
+      <ul class="hero-facts">
+        <li><strong>320+</strong><span>homes matched</span></li>
+        <li><strong>18 yrs</strong><span>in the neighbourhood</span></li>
+        <li><strong>4.9★</strong><span>client rating</span></li>
+      </ul>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="sky"></div>
+      <div class="house house-back"><span class="roof"></span><span class="win w1"></span><span class="win w2"></span></div>
+      <div class="house house-front"><span class="roof"></span><span class="door"></span><span class="win w1"></span><span class="win w2"></span><span class="chimney"></span></div>
+      <div class="tree t1"></div><div class="tree t2"></div>
+      <div class="ground"></div>
+      <p class="hero-card">Just listed<br><strong>Maple Court Townhouse</strong><span>3 bed · garden · $425,000</span></p>
+    </div>
+  </section>
+
+  <section id="listings" class="section">
+    <div class="section-head">
+      <p class="eyebrow">On the market</p>
+      <h2>Current listings</h2>
+      <p>Filter by type and bedrooms, or sort by price. Every home below is fictional — but the filtering is very real.</p>
+    </div>
+    <div class="filters">
+      <label>Type
+        <select id="filter-type">
+          <option value="all">All types</option>
+          <option value="apartment">Apartment</option>
+          <option value="house">House</option>
+          <option value="townhouse">Townhouse</option>
+        </select>
+      </label>
+      <label>Min. bedrooms
+        <select id="filter-beds">
+          <option value="0">Any</option>
+          <option value="1">1+</option>
+          <option value="2">2+</option>
+          <option value="3">3+</option>
+          <option value="4">4+</option>
+        </select>
+      </label>
+      <label>Sort
+        <select id="filter-sort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="area-desc">Largest first</option>
+        </select>
+      </label>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+    </div>
+    <div class="listing-grid" id="listing-grid"></div>
+    <p class="no-results" id="no-results" hidden>No homes match those filters yet — try widening the search, or ask us and we will keep an eye out.</p>
+  </section>
+
+  <section id="calculator" class="section section-alt">
+    <div class="section-head">
+      <p class="eyebrow">Plan the numbers</p>
+      <h2>Mortgage calculator</h2>
+      <p>Drag the sliders to estimate a monthly repayment. This is a rough guide only, not financial advice.</p>
+    </div>
+    <div class="calc-wrap">
+      <div class="calc-controls">
+        <label>Home price <output id="out-price"></output>
+          <input type="range" id="in-price" min="80000" max="1200000" step="5000" value="425000">
+        </label>
+        <label>Deposit <output id="out-deposit"></output>
+          <input type="range" id="in-deposit" min="0" max="600000" step="5000" value="85000">
+        </label>
+        <label>Interest rate <output id="out-rate"></output>
+          <input type="range" id="in-rate" min="1" max="10" step="0.1" value="4.5">
+        </label>
+        <label>Term <output id="out-term"></output>
+          <input type="range" id="in-term" min="5" max="35" step="1" value="25">
+        </label>
+      </div>
+      <aside class="calc-summary" aria-live="polite">
+        <p class="calc-label">Estimated monthly payment</p>
+        <p class="calc-monthly" id="calc-monthly">$0</p>
+        <ul>
+          <li><span>Loan amount</span><strong id="calc-loan">$0</strong></li>
+          <li><span>Total interest</span><strong id="calc-interest">$0</strong></li>
+          <li><span>Total repaid</span><strong id="calc-total">$0</strong></li>
+        </ul>
+        <p class="calc-note" id="calc-note"></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="agents" class="section">
+    <div class="section-head">
+      <p class="eyebrow">Meet the team</p>
+      <h2>Agents who answer the phone</h2>
+    </div>
+    <div class="cards">
+      <article class="card"><span class="avatar a1" aria-hidden="true">MR</span><h3>Maya Reyes</h3><p class="role">Senior agent · waterfront</p><p>Fourteen years selling harbour-side homes; knows every tide and terrace.</p></article>
+      <article class="card"><span class="avatar a2" aria-hidden="true">TO</span><h3>Tomas Okafor</h3><p class="role">Buyer's agent</p><p>First-time buyers are his speciality — patient, precise, zero pressure.</p></article>
+      <article class="card"><span class="avatar a3" aria-hidden="true">LN</span><h3>Lena Novak</h3><p class="role">Valuations</p><p>Honest pricing that sells: her listings average 21 days on the market.</p></article>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt">
+    <div class="visit-grid">
+      <div>
+        <p class="eyebrow">Book a viewing</p>
+        <h2>Tell us what home means</h2>
+        <p>8 Quayside Parade<br>Open Mon–Sat, 9am–6pm</p>
+        <p>hello@harborvale.example<br>(555) 019-8840</p>
+      </div>
+      <form id="contact-form" novalidate>
+        <label>Your name<input name="name" type="text" autocomplete="name" required></label>
+        <label>Email<input name="email" type="email" autocomplete="email" required></label>
+        <label>I am interested in
+          <select name="interest" id="interest-select">
+            <option value="buying">Buying a home</option>
+            <option value="selling">Selling my home</option>
+            <option value="viewing">Booking a viewing</option>
+            <option value="valuation">A free valuation</option>
+          </select>
+        </label>
+        <label>Message<textarea name="message" rows="4" required placeholder="We need three bedrooms near the park…"></textarea></label>
+        <p class="form-error" id="form-error" role="alert" hidden></p>
+        <p class="form-success" id="form-success" hidden>Thanks! An agent will be in touch shortly.</p>
+        <button class="btn btn-primary" type="submit">Send enquiry</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Harbor &amp; Vale</strong> — a fictional real estate agency. Demo project built with HTML, CSS and JavaScript.</p>
+  <p><span id="year"></span> · Listings, prices and agents are invented.</p>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>
